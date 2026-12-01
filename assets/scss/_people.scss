@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+// ---------- Portrait card ----------
+.person { position: relative; display: block; text-align: center; width: 100%; max-width: 220px; margin: 0 auto; color: inherit; &:hover { color: inherit; }
+  &__photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: $primary-soft; margin-bottom: 16px; box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba($secondary, .5), $shadow; transition: transform .4s $ease, box-shadow .4s;
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s $ease; }
+    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba($primary-deep, .55)); opacity: 0; transition: opacity .35s; } }
+  &:hover &__photo { transform: translateY(-6px); box-shadow: 0 0 0 4px #fff, 0 0 0 6px $accent, $shadow-lg; }
+  &:hover &__photo img { transform: scale(1.06); } &:hover &__photo::after { opacity: 1; }
+  &__name { font-family: $serif; font-size: 1.08rem; margin: 0 0 6px; font-weight: 700; color: $ink; line-height: 1.25; }
+  &__role { display: inline-block; margin: 0; background: $primary-soft; color: $primary; font-weight: 700; font-size: .78rem; padding: 3px 12px; border-radius: 999px; }
+  &__term { margin: 6px 0 0; color: $accent-dark; font-weight: 800; font-size: .84rem; letter-spacing: .02em; }
+  &__sub { margin: 6px 0 0; color: $muted; font-size: .82rem; }
+  &--big { max-width: 270px; .person__name { font-size: 1.3rem; } .person__role { font-size: .85rem; background: $primary; color: #fff; } }
+}
+
+// ---------- Org chart (committee) ----------
+.org { display: grid; gap: 0; position: relative;
+  &__row { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 30px 44px; padding: 34px 0; }
+  &__row + &__row::before { content: ""; position: absolute; left: 50%; top: -2px; height: 36px; width: 2px; background: linear-gradient(180deg, $secondary, rgba($secondary, .1)); }
+  &__row--t1 .person { max-width: 270px; }
+  &__row--t2 { gap: 30px min(22vw, 280px); @include bp(700px) { gap: 30px 24px; } }
+  &__row--t3 { gap: 30px 36px; .person { max-width: 200px; } }
+}
+.people-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 42px 26px; justify-items: center; @include bp(1100px) { grid-template-columns: repeat(4, 1fr); } @include bp(820px) { grid-template-columns: repeat(3, 1fr); gap: 30px 18px; } @include bp(540px) { grid-template-columns: repeat(2, 1fr); } }
+
+// ---------- Group switch tabs ----------
+.group-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 46px;
+  a { padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: .92rem; color: $ink; background: #fff; border: 1.5px solid $line; transition: all .25s; &:hover { border-color: $primary; color: $primary; transform: translateY(-2px); } &.is-on { background: $primary; border-color: $primary; color: #fff; box-shadow: 0 8px 18px rgba($primary, .3); } } }
+.group-intro { max-width: 720px; margin: -20px auto 40px; text-align: center; color: $muted; font-size: 1.05rem; }
+.group-count { display: inline-block; margin-left: 6px; font-size: .75rem; background: rgba(255,255,255,.2); border-radius: 999px; padding: 1px 8px; .group-tabs a:not(.is-on) & { background: $primary-soft; color: $primary; } }
+
+// ---------- Message page ----------
+.message { display: grid; grid-template-columns: 1fr 330px; gap: 56px; align-items: start; @include bp(960px) { grid-template-columns: 1fr; gap: 30px; }
+  &__body { order: 1; @include bp(960px) { order: 2; } }
+  &__card { order: 2; position: sticky; top: 104px; text-align: center; background: #fff; border: 1px solid $line; border-radius: 26px; padding: 22px; box-shadow: $shadow-lg; border-top: 6px solid $primary; @include bp(960px) { order: 1; position: static; max-width: 350px; margin: 0 auto; }
+    img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; margin-bottom: 18px; }
+    h2 { font-size: 1.35rem; color: $ink; margin-bottom: 2px; } p { margin: 0; font-weight: 700; color: $primary; } small { display: block; color: $muted; margin-top: 4px; } }
+  &__quote-mark { font-family: $serif; font-size: 6rem; line-height: .6; color: $accent; opacity: .55; display: block; margin-bottom: 8px; }
+  &__sign { margin-top: 30px; padding-top: 20px; border-top: 1px solid $line; strong { font-family: $serif; font-size: 1.3rem; color: $ink; display: block; } span { color: $primary; font-weight: 700; } }
+  .prose p:first-child { font-weight: 600; color: $ink; font-size: 1.12rem; }
+}
+.msg-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; a { display: inline-flex; gap: 8px; align-items: center; padding: 9px 18px; border-radius: 999px; background: #fff; border: 1.5px solid $line; color: $ink; font-weight: 700; font-size: .88rem; &:hover, &.is-on { border-color: $primary; color: $primary; background: $primary-soft; } } }
+
+// ---------- Member profile ----------
+.member { display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: start; @include bp(960px) { grid-template-columns: 1fr; gap: 28px; }
+  &__side { position: sticky; top: 100px; display: grid; gap: 20px; @include bp(960px) { position: static; max-width: 420px; margin: 0 auto; width: 100%; } }
+  &__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 26px; box-shadow: 0 0 0 5px #fff, 0 0 0 7px $secondary-soft, $shadow-lg; background: $primary-soft; }
+  &__card { background: #fff; border: 1px solid $line; border-radius: 22px; padding: 22px; box-shadow: $shadow-sm; h3 { font-size: 1rem; color: $primary; display: flex; gap: 8px; align-items: center; margin-bottom: 14px; } }
+  &__head { margin-bottom: 26px; h1 { margin-bottom: 8px; } }
+  &__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  &__badge { display: inline-flex; align-items: center; gap: 6px; background: $primary; color: #fff; padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: .84rem; &--gold { background: $accent-soft; color: $accent-dark; } }
+  &__qual { color: $muted; font-size: 1.05rem; margin: 0; }
+  &__sec { background: #fff; border: 1px solid $line; border-radius: 24px; padding: 28px 32px; margin-bottom: 20px; box-shadow: $shadow-sm; @include bp(560px) { padding: 22px 20px; }
+    h2 { font-size: 1.3rem; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid $primary-soft; } }
+}
+.info-list { display: grid; gap: 14px; li { display: flex; gap: 12px; align-items: flex-start; .icon { color: $accent-dark; margin-top: 4px; } small { display: block; color: $muted; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; } span, a { color: $ink; font-weight: 600; word-break: break-word; } } }
+.roles { display: grid; gap: 12px; li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; background: $tint; border: 1px solid $line; flex-wrap: wrap; strong { color: $ink; display: block; } span { color: $muted; font-size: .9rem; } em { font-style: normal; font-weight: 800; color: $accent-dark; } } }

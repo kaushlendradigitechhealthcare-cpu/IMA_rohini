@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" width="1920" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b866"/><stop offset="1" stop-color="#052e19"/></linearGradient></defs>
+<rect width="1920" height="600" fill="url(#g)"/>
+<circle cx="1651.2" cy="180.0" r="330.0" fill="#fff" opacity=".07"/><circle cx="1382.3999999999999" cy="600.0" r="360.0" fill="#fff" opacity=".06"/>
+<g fill="#fff" opacity=".9"><rect x="1536.0" y="204.00000000000003" width="60.0" height="192.0" rx="12.0"/><rect x="1470.0" y="270.0" width="192.0" height="60.0" rx="12.0"/></g>
+<text x="115.19999999999999" y="276.0" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72.0" fill="#fff">24x7 Emergency &amp; Critical Care</text>
+<text x="115.19999999999999" y="348.0" font-family="Arial,Helvetica,sans-serif" font-size="39.0" fill="#fff" opacity=".85">No link on this banner, so no button is shown</text></svg>

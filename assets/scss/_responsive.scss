@@ -1,0 +1,70 @@
+@use 'variables' as *;
+
+// ===============================================================
+//  Responsive layer – loaded last so it refines every other partial.
+//  Breakpoints: 1180 (hamburger menu) · 1000 · 820 · 560 · 420 · 360
+// ===============================================================
+
+// ---------- Hero banner: show the whole banner image (text is baked into it), button sits underneath ----------
+@include bp(1000px) {
+  .hero { background: linear-gradient(180deg, $primary-deep, #0e5630); }
+  .hero__slides { display: grid; aspect-ratio: auto; min-height: 0; padding-bottom: 34px; }
+  .hero__slide { position: relative; inset: auto; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center;
+    .img-link { display: block; width: 100%; height: auto; }
+    img { width: 100%; height: auto; object-fit: contain; animation: none !important; } }
+  .hero__btn { position: static; margin: 14px auto 0; box-shadow: 0 8px 20px rgba(0,0,0,.28); white-space: nowrap; }
+  .hero__nav { display: none; }
+  .hero__dots { bottom: 12px; }
+}
+@include bp(560px) {
+  .hero__slides { padding-bottom: 30px; }
+  .hero__btn { margin-top: 10px; padding: 9px 20px; font-size: .86rem; }
+  .quick-find { margin-top: -6px; }
+}
+
+// ---------- Card sliders: arrows move under the cards so they never cover content ----------
+@include bp(820px) {
+  .slider { padding-bottom: 58px;
+    &__btn { top: auto; bottom: 4px; transform: none; width: 44px; height: 44px; box-shadow: 0 4px 14px rgba(6,92,45,.22); border: 1px solid $line; }
+    &__prev { left: calc(50% - 52px); } &__next { right: calc(50% - 52px); }
+    &__track { padding-inline: 2px; } }
+}
+
+// ---------- Scroll-reveal: never slide in sideways on small screens (that was widening the page) ----------
+@include bp(820px) {
+  .js [data-reveal="left"], .js [data-reveal="right"] { transform: translateY(22px); }
+  .js [data-reveal="left"].is-in, .js [data-reveal="right"].is-in { transform: none; }
+}
+
+// ---------- Floating action buttons: smaller on phones ----------
+@include bp(560px) {
+  .float-stack { right: 12px; bottom: 14px; gap: 10px; }
+  .float-btn { width: 46px; height: 46px; }
+  .float-top { width: 40px; height: 40px; }
+}
+
+// ---------- Footer ----------
+@include bp(1000px) { .footer__grid { padding-top: 48px; gap: 34px 30px; } }
+@include bp(560px) { .footer__grid { padding-top: 40px; padding-bottom: 28px; gap: 28px; } .footer__bar { padding-bottom: 82px; } }
+
+// ---------- Forms: 16px inputs stop iOS zooming in on focus ----------
+@include bp(720px) {
+  input:not([type]), input[type=text], input[type=tel], input[type=email], input[type=date], input[type=search], input[type=password], input[type=url], input[type=number], select, textarea { font-size: 16px; }
+  .modal { padding: 10px; align-items: flex-end; }
+  .modal__box { padding: 24px 18px; border-radius: 20px; max-height: calc(100dvh - 20px); }
+  .modal__box--wide, .modal__box--video, .modal__box--popup { padding: 0; }
+}
+
+// ---------- Tables / long words never push the page wider ----------
+.prose { overflow-wrap: anywhere; table { display: block; overflow-x: auto; max-width: 100%; } iframe { max-width: 100%; } }
+
+// ---------- Very small phones (<= 360px) ----------
+@include bp(360px) {
+  h1 { font-size: 1.75rem; }
+  .btn { padding-inline: 18px; }
+  .container { padding: 0 14px; }
+  .doc-tabs a { padding: 9px 11px; }
+  .spec-row { margin-inline: -14px; padding-inline: 14px; }
+}
+
+input { text-overflow: ellipsis; }

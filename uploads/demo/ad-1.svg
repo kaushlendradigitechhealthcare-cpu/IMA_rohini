@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" width="1920" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3d20"/><stop offset="1" stop-color="#14a85c"/></linearGradient></defs>
+<rect width="1920" height="600" fill="url(#g)"/>
+<circle cx="1620" cy="120" r="340" fill="#f0b400" opacity=".18"/><circle cx="1300" cy="640" r="300" fill="#fff" opacity=".06"/>
+<g font-family="Georgia,serif" fill="#fff"><text x="120" y="230" font-size="86" font-weight="700">Master Health Checkup</text>
+<text x="120" y="320" font-size="44" fill="#ffe27a">Complete screening · 60+ tests · Reports in 24 hrs</text>
+<text x="120" y="400" font-family="Arial,sans-serif" font-size="34" opacity=".85">Starting at ₹2,499 – book today</text></g>
+<rect x="120" y="440" width="320" height="76" rx="38" fill="#f0b400"/><text x="280" y="489" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="32" fill="#2b1b00">Book a Checkup</text>
+</svg>

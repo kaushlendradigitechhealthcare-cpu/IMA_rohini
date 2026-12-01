@@ -1,0 +1,5 @@
+# Uploaded files must never execute
+<FilesMatch "\.(php|phtml|phar|php[0-9]|pl|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

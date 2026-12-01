@@ -1,0 +1,37 @@
+// ---------------------------------------------------------------
+//  Design tokens – green primary (logo laurel), red CTA (logo ribbon), yellow accent (logo flame)
+// ---------------------------------------------------------------
+$primary:       #0b8a45;
+$primary-dark:  #065c2d;
+$primary-deep:  #052e19;
+$primary-soft:  #e6f6ec;
+$secondary:     #22b866;
+$secondary-soft:#e6f6ec;
+$accent:        #f0b400;
+$accent-dark:   #a67c00;
+$accent-soft:   #fff6c9;
+$teal:          #0f9d8a;
+$rose:          #e3242b;
+$wa:            #25d366;
+$wa-dark:       #128c4a;
+$ink:           #0f2418;
+$text:          #3a4b41;
+$muted:         #66796d;
+$line:          #dff6ea;
+$tint:          #f2faf5;
+$white:         #fff;
+$radius:        16px;
+$radius-sm:     10px;
+$radius-lg:     24px;
+$shadow-sm:     0 1px 2px rgba(5,46,25, .06), 0 2px 8px rgba(5,46,25, .05);
+$shadow:        0 8px 28px rgba(6,92,45, .09);
+$shadow-lg:     0 18px 50px rgba(6,92,45, .20);
+$grad:          linear-gradient(135deg, $primary-dark 0%, $primary 55%, $secondary 100%);
+$grad-gold:     linear-gradient(135deg, #f2c200, $accent);
+$font:          "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$serif:         "Playfair Display", Georgia, "Times New Roman", serif;
+$container:     1240px;
+$ease:          cubic-bezier(.22, .61, .36, 1);
+
+@mixin bp($w) { @media (max-width: $w) { @content; } }
+@mixin clamp($n) { display: -webkit-box; -webkit-line-clamp: $n; -webkit-box-orient: vertical; overflow: hidden; }
